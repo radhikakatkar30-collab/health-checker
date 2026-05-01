@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Symptom Checker</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #F5F9FF;
+        }
+
+        .header {
+            background: #2C7BE5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            color: #2C7BE5;
+        }
+
+        .box {
+            background: white;
+            width: 60%;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        ul {
+            text-align: left;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #00A8A8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #008080;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Health Symptom Checker</h2>
+</div>
+
+<div class="container">
+    <div class="box">
+        <h1>Welcome 👩‍⚕️</h1>
+
+        <p><b>Developed by:</b> Radhika Katkar</p>
+
+        <p>This system helps users to check symptoms and get basic health suggestions.</p>
+
+        <h3>Features:</h3>
+        <ul>
+            <li>✔ Symptom Checking</li>
+            <li>✔ Instant Results</li>
+            <li>✔ Medical Suggestions</li>
+            <li>✔ Home Remedies</li>
+        </ul>
+
+        <button onclick="startApp()">Get Started</button>
+    </div>
+</div>
+
+<script>
+function startApp() {
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

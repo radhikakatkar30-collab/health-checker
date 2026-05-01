@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Symptom Checker</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #F5F9FF;
+        }
+
+        .header {
+            background: #2C7BE5;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .container {
+            width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            color: #2C7BE5;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #00A8A8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #008080;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #EAF4FF;
+            border-left: 5px solid #2C7BE5;
+            display: none;
+        }
+
+        .remedy {
+            margin-top: 15px;
+            padding: 10px;
+            background: #FFF4E5;
+            border-left: 5px solid #FFA500;
+        }
+    </style>
+
+    <script>
+        function checkSymptoms() {
+            let s1 = document.getElementById("sym1").value.toLowerCase();
+            let s2 = document.getElementById("sym2").value.toLowerCase();
+
+            let resultText = "";
+            let adviceText = "";
+            let remedyText = "";
+
+            if (s1.includes("fever") || s2.includes("fever")) {
+                resultText = "You may have Fever or Viral Infection.";
+                adviceText = "Take rest, stay hydrated, and monitor temperature.";
+                remedyText = "Drink tulsi tea, warm water, and take proper rest.";
+            }
+            else if (s1.includes("headache") || s2.includes("headache")) {
+                resultText = "You may have Stress or Migraine.";
+                adviceText = "Take proper sleep and reduce screen time.";
+                remedyText = "Apply cold cloth on head, drink ginger tea.";
+            }
+            else if (s1.includes("cough") || s2.includes("cough")) {
+                resultText = "You may have Cold or Respiratory Infection.";
+                adviceText = "Avoid cold items and take warm fluids.";
+                remedyText = "Drink honey with warm water, take steam.";
+            }
+            else {
+                resultText = "Symptoms not clearly identified.";
+                adviceText = "Consult a doctor for proper diagnosis.";
+                remedyText = "Avoid self-medication and maintain healthy diet.";
+            }
+
+            document.getElementById("resultBox").style.display = "block";
+            document.getElementById("resultText").innerHTML = resultText;
+            document.getElementById("adviceText").innerHTML = adviceText;
+            document.getElementById("remedyText").innerHTML = remedyText;
+        }
+    </script>
+
+</head>
+<body>
+
+<div class="header">
+    Health Symptom Checker
+</div>
+
+<div class="container">
+    <h3>Enter Your Symptoms</h3>
+
+    <input type="text" id="sym1" placeholder="Enter symptom (e.g. fever)">
+    <input type="text" id="sym2" placeholder="Enter symptom (e.g. headache)">
+    
+    <select>
+        <option>Select Severity</option>
+        <option>Mild</option>
+        <option>Moderate</option>
+        <option>Severe</option>
+    </select>
+
+    <button onclick="checkSymptoms()">Check</button>
+
+    <div class="result" id="resultBox">
+        <b>Possible Result:</b><br>
+        <span id="resultText"></span><br><br>
+
+        <b>Suggestion / Advice:</b><br>
+        <span id="adviceText"></span>
+
+        <div class="remedy">
+            <b>Home Remedies (Ghar ke Nuskhe):</b><br>
+            <span id="remedyText"></span>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
